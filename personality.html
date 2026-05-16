@@ -1,0 +1,62 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner Personality</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="content">
+
+  <h1>Partner Personality 💖</h1>
+
+  <p class="description">
+    Here are 3 personality types for your match:
+  </p>
+
+  <!-- OUTPUT BOX -->
+  <div id="resultBox" class="box"></div>
+
+  <a class="cta-btn" href="match.html">⬅ Back to Match</a>
+
+</div>
+
+<script>
+function getRandomPersonality() {
+
+  const personalities = [
+    "Romantic 💕 – loving & caring",
+    "Chill 😎 – calm & relaxed",
+    "Funny 😂 – makes you laugh",
+    "Mysterious 🌙 – hard to read",
+    "Protective 💪 – loyal & strong",
+    "Creative 🎧 – artistic & unique",
+    "Intelligent 🧠 – smart & logical",
+    "Energetic ⚡ – full of energy",
+    "Gentle 🌸 – soft & kind",
+    "Passionate 🔥 – emotional & intense"
+  ];
+
+  let selected = [];
+
+  while (selected.length < 3) {
+    let random = personalities[Math.floor(Math.random() * personalities.length)];
+
+    if (!selected.includes(random)) {
+      selected.push(random);
+    }
+  }
+
+  document.getElementById("resultBox").innerHTML =
+    selected.map(p => "• " + p).join("<br>");
+}
+
+getRandomPersonality();
+</script>
+
+</body>
+</html>

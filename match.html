@@ -1,0 +1,86 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Match</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div class="content">
+
+  <h1>Find Your Match 💖</h1>
+
+  <input type="text" id="nameInput" placeholder="Enter your name">
+
+  <button class="cta-btn" onclick="Findyour()">
+    Generate Match
+  </button>
+
+  <a class="cta-btn" href="personality.html"
+
+  <p id="result"></p>
+
+  <a class="cta-btn" href="index.html">⬅ Back to Home</a>
+
+</div>
+
+<script>
+function Findyour() {
+  const matches=[
+  "Soulmate ❤️",
+  "Best Friend 💕",
+  "Secret Admirer 😍",
+  "Future Partner 💍",
+  "Dream Lover ✨",
+  "Crush 😳",
+  "Hidden Love 💌",
+  "Fated Match 🌙",
+  "Twin Flame 💞",
+  "Special Someone 💖",
+  "Lucky Love 🍀",
+  "Heart Thief 💘",
+  "Destined Partner 💫",
+  "Sweet Connection 🍓",
+  "Magnetic Love ⚡",
+  "Romantic Match 🌹",
+  "Deep Connection 🌊",
+  "Pure Love 🤍",
+  "Endless Bond ♾️",
+  
+  "Unknown Connection ❓",
+  "Unidentified Love 👤❓",
+  "Mysterious Stranger 🕶️",
+  "Undefined Match 🔍",
+  "Unknown Heart 💔❓"
+];;
+
+  let random = matches[Math.floor(Math.random() * matches.length)];
+
+  let name = document.getElementById("nameInput").value;
+  if (name === "") name = "You";
+
+  let text = name + ", your match is: " + random;
+
+  let result = document.getElementById("result");
+  result.innerHTML = "";
+
+  let i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      result.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 40);
+    }
+  }
+
+  typing();
+}
+</script>
+
+</body>
+</html>
